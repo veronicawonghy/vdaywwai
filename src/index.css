@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global background + pixel-style overlay */
+body {
+  @apply bg-gradient-to-b from-rose-100 via-pink-50 to-rose-100 text-rose-950;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(248, 187, 208, 0.4) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+/* Core pixel heart shape, used by the <PixelHeart /> component.
+   To tweak the animation speed or scale, edit the .pixel-heart--animated rules below. */
+.pixel-heart {
+  --pixel-size: 6px;
+  --pixel-color: #fb7185; /* default warm pink */
+  position: relative;
+  width: var(--pixel-size);
+  height: var(--pixel-size);
+  background: var(--pixel-color);
+  box-shadow:
+    /* row 1 */
+    calc(1 * var(--pixel-size)) 0 var(--pixel-color),
+    calc(2 * var(--pixel-size)) 0 var(--pixel-color),
+    calc(4 * var(--pixel-size)) 0 var(--pixel-color),
+    calc(5 * var(--pixel-size)) 0 var(--pixel-color),
+    /* row 2 */
+    0 calc(1 * var(--pixel-size)) var(--pixel-color),
+    calc(1 * var(--pixel-size)) calc(1 * var(--pixel-size)) var(--pixel-color),
+    calc(2 * var(--pixel-size)) calc(1 * var(--pixel-size)) var(--pixel-color),
+    calc(3 * var(--pixel-size)) calc(1 * var(--pixel-size)) var(--pixel-color),
+    calc(4 * var(--pixel-size)) calc(1 * var(--pixel-size)) var(--pixel-color),
+    calc(5 * var(--pixel-size)) calc(1 * var(--pixel-size)) var(--pixel-color),
+    calc(6 * var(--pixel-size)) calc(1 * var(--pixel-size)) var(--pixel-color),
+    /* row 3 */
+    0 calc(2 * var(--pixel-size)) var(--pixel-color),
+    calc(1 * var(--pixel-size)) calc(2 * var(--pixel-size)) var(--pixel-color),
+    calc(2 * var(--pixel-size)) calc(2 * var(--pixel-size)) var(--pixel-color),
+    calc(3 * var(--pixel-size)) calc(2 * var(--pixel-size)) var(--pixel-color),
+    calc(4 * var(--pixel-size)) calc(2 * var(--pixel-size)) var(--pixel-color),
+    calc(5 * var(--pixel-size)) calc(2 * var(--pixel-size)) var(--pixel-color),
+    calc(6 * var(--pixel-size)) calc(2 * var(--pixel-size)) var(--pixel-color),
+    /* row 4 */
+    calc(1 * var(--pixel-size)) calc(3 * var(--pixel-size)) var(--pixel-color),
+    calc(2 * var(--pixel-size)) calc(3 * var(--pixel-size)) var(--pixel-color),
+    calc(3 * var(--pixel-size)) calc(3 * var(--pixel-size)) var(--pixel-color),
+    calc(4 * var(--pixel-size)) calc(3 * var(--pixel-size)) var(--pixel-color),
+    calc(5 * var(--pixel-size)) calc(3 * var(--pixel-size)) var(--pixel-color),
+    /* row 5 */
+    calc(2 * var(--pixel-size)) calc(4 * var(--pixel-size)) var(--pixel-color),
+    calc(3 * var(--pixel-size)) calc(4 * var(--pixel-size)) var(--pixel-color),
+    calc(4 * var(--pixel-size)) calc(4 * var(--pixel-size)) var(--pixel-color),
+    /* row 6 */
+    calc(3 * var(--pixel-size)) calc(5 * var(--pixel-size)) var(--pixel-color);
+}
+
+.pixel-heart--animated {
+  animation: pixel-heart-beat 1.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.pixel-heart--floating {
+  animation: pixel-heart-float 7s ease-in-out infinite;
+}
+
